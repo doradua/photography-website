@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-night: #0f0a08;
+  --color-ink: #f3e9df;
+  --color-muted: #b3a296;
+  --color-amber: #e8843c;
+  --font-sans: var(--font-body), system-ui, sans-serif;
+  --font-display: var(--font-title), Georgia, serif;
+}
+
+html { color-scheme: dark; scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { background: var(--color-night); color: var(--color-ink); overflow-x: clip; }
+:focus-visible { outline: 3px solid var(--color-amber); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* film grain over the whole page */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  opacity: 0.13;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+}
