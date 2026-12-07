@@ -22,7 +22,7 @@ export function Shutter() {
     <section className="mx-auto max-w-3xl px-5 py-20 text-center">
       <Chapter word="Time" title="Choose the shutter speed" />
       <p className="mt-3 min-h-12 text-muted" aria-live="polite">{text}</p>
-      <svg viewBox="-100 -100 200 200" className="mx-auto mt-4 w-64 md:w-80" aria-hidden="true">
+      <svg viewBox="-100 -100 200 200" className="mx-auto mt-4 w-64 motion-safe:animate-[spin_7s_linear_infinite] md:w-80" aria-hidden="true">
         {Array.from({ length: copies }, (_, c) => (
           <g key={c} transform={`rotate(${(c / copies) * blur})`} opacity={copies === 1 ? 1 : 0.14}>
             {[0, 90, 180, 270].map((a) => (
